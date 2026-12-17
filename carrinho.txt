@@ -1,0 +1,37 @@
+# language: pt
+# Funcionalidade: Carrinho de Compras Online
+#  Como um cliente da loja virtual
+#  Quero gerenciar os produtos no meu carrinho de compras
+#  Para revisar valores, aplicar descontos e finalizar meu pedido
+
+#Contexto:Dado que estou na página inicial da loja virtual
+
+Cenário 1: Adicionar um produto disponível ao carrinho
+    Quando eu acesso a página do produto "Tênis Corrida Pro" com valor "200.00"
+    E clico no botão "Adicionar ao carrinho"
+    Então o contador do carrinho deve exibir "1"
+    E o produto "Tênis Corrida Pro" deve aparecer no resumo do carrinho
+
+  Cenário 2: Atualizar a quantidade e validar cálculo do subtotal
+    Dado que tenho 1 unidade do produto "Tênis Corrida Pro" de "200.00" no carrinho
+    Quando eu aumento a quantidade do item para "3"
+    Então o subtotal do carrinho deve ser atualizado para "600.00"
+
+  Cenário 3: Bloquear quantidade acima do estoque disponível
+    Dado que o produto "Tênis Corrida Pro" possui apenas "2" unidades em estoque
+    E tenho "2" unidades dele no carrinho
+    Quando eu tento aumentar a quantidade para "3"
+    Então devo visualizar a mensagem de alerta "Quantidade indisponível em estoque"
+    E a quantidade do item deve permanecer "2"
+
+  Cenário 4: Aplicar cupom de desconto válido
+    Dado que tenho produtos no carrinho totalizando "200.00"
+    Quando eu aplico o cupom de desconto "PROMO10"
+    Então o valor total com desconto deve ser "180.00"
+    E a mensagem "Cupom aplicado com sucesso" deve ser exibida
+
+  Cenário: Remover item do carrinho
+    Dado que tenho 1 unidade do produto "Tênis Corrida Pro" no carrinho
+    Quando eu clico no botão de remover o item
+    Então o carrinho deve exibir a mensagem "Seu carrinho está vazio"
+
